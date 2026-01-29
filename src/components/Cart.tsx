@@ -72,7 +72,7 @@ import React, { useState } from 'react';
           return;
         }
         const message = generateWhatsAppMessage();
-        const phoneNumber = "21612345678"; // Remplacer par le vrai numéro
+        const phoneNumber = "+21692603283"; // Remplacer par le vrai numéro
         const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
         window.open(whatsappUrl, '_blank');
       };

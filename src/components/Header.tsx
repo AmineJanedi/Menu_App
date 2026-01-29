@@ -18,8 +18,8 @@ import React from 'react';
                   className="w-12 h-12 rounded-full object-cover"
                 />
                 <div>
-                  <h1 className="text-xl font-bold text-gray-900">Café Délice</h1>
-                  <p className="text-sm text-gray-600">Restaurant & Café</p>
+                  <h1 className="text-xl font-bold text-gray-900">Restaurant Le Dôme</h1>
+                  <p className="text-sm text-gray-600">Menu en ligne</p>
                 </div>
               </div>
               <button
