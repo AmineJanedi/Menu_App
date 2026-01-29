@@ -72,7 +72,7 @@ import React, { useState } from 'react';
           return;
         }
         const message = generateWhatsAppMessage();
-        const phoneNumber = "+21692603283"; // Remplacer par le vrai numéro
+        const phoneNumber = "+33671341199"; // Remplacer par le vrai numéro
         const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
         window.open(whatsappUrl, '_blank');
       };
@@ -160,12 +160,13 @@ import React, { useState } from 'react';
                         className="w-full p-2 border border-gray-300 rounded-md bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                         aria-label="Numéro de table"
                       >
-                        <option value="">Sélectionnez le numéro de table</option>
+                        <option value="">Sélectionnez le numéro de table / à emporter </option>
                         <option value="1">1</option>
                         <option value="2">2</option>
                         <option value="3">3</option>
                         <option value="4">4</option>
                         <option value="5">5</option>
+                        <option value="6">à emporter</option>
                       </select>
                       {!tableNumber && (
                         <p className="mt-2 text-xs text-red-600">Le numéro de table est requis pour commander.</p>
