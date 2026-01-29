@@ -19,7 +19,7 @@ import React from 'react';
                 />
                 <div>
                   <h1 className="text-xl font-bold text-gray-900">Restaurant Le Dôme</h1>
-                  <p className="text-sm text-gray-600">Menu en ligne</p>
+                  <p className="text-sm text-gray-600">Menu en ligne créé par Boosting 🚀</p>
                 </div>
               </div>
               <button
