@@ -7,6 +7,9 @@ import React from 'react';
 
     import Home from './src/pages/Home';
     import NotFound from './src/pages/NotFound';
+    import Admin from './src/pages/Admin';
+    import OrderStatus from "./src/pages/OrderStatus";
+
 
     const App: React.FC = () => {
       return (
@@ -15,7 +18,9 @@ import React from 'react';
             <main className="min-h-screen font-sans">
               <Routes>
                 <Route path="/" element={<Home />} />
+                <Route path="/admin" element={<Admin />} />
                 <Route path="*" element={<NotFound />} />
+                <Route path="/order-status/:id" element={<OrderStatus />} />
               </Routes>
               <ToastContainer
                 position="top-right"

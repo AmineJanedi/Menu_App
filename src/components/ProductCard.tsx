@@ -1,16 +1,7 @@
-import React, { useState } from 'react';
-import { Plus, Minus } from 'lucide-react';
-import type { CartItem } from './Cart';
-import ImageModal from './ImageModal';   // ← importe ici
-
-export interface Product {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-  category: string;
-}
+import React, { useState } from "react";
+import { Plus, Minus } from "lucide-react";
+import type { CartItem, Product } from "../types";
+import ImageModal from "./ImageModal";
 
 interface ProductCardProps {
   product: Product;
@@ -25,19 +16,19 @@ const ProductCard: React.FC<ProductCardProps> = ({
   onAddToCart,
   cartItem,
   onUpdateQuantity,
-  onUpdateNote
+  onUpdateNote,
 }) => {
   const quantity = cartItem?.quantity ?? 0;
   const showControls = quantity >= 1;
 
-  // État pour le modal image
   const [isImageOpen, setIsImageOpen] = useState(false);
 
   return (
     <>
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
-        {/* Image cliquable */}
-        <div 
+        
+        {/* Clickable Image */}
+        <div
           className="cursor-pointer"
           onClick={() => setIsImageOpen(true)}
         >
@@ -55,7 +46,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
               {product.name}
             </h3>
             <span className="text-lg font-bold text-primary shrink-0 whitespace-nowrap">
-              {product.price.toFixed(2)} €
+              {product.price.toFixed(2)} TND
             </span>
           </div>
 
@@ -65,44 +56,53 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
           {showControls ? (
             <div className="space-y-3">
+              
+              {/* Quantity Controls */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <button
-                    onClick={() => onUpdateQuantity(product.id, quantity - 1)}
-                    className="w-9 h-9 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                    aria-label="Diminuer la quantité"
+                    onClick={() =>
+                      onUpdateQuantity(product.id, quantity - 1)
+                    }
+                    className="w-9 h-9 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center transition-colors"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
 
-                  <span className="font-medium text-lg w-8 text-center">{quantity}</span>
+                  <span className="font-medium text-lg w-8 text-center">
+                    {quantity}
+                  </span>
 
                   <button
-                    onClick={() => onUpdateQuantity(product.id, quantity + 1)}
-                    className="w-9 h-9 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                    aria-label="Augmenter la quantité"
+                    onClick={() =>
+                      onUpdateQuantity(product.id, quantity + 1)
+                    }
+                    className="w-9 h-9 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
                 </div>
 
                 <span className="font-bold text-primary">
-                  {(product.price * quantity).toFixed(2)} €
+                  {(product.price * quantity).toFixed(2)} TND
                 </span>
               </div>
 
+              {/* Note Field */}
               <textarea
                 placeholder="Note spéciale (ex: sans piment, extra fromage...)"
-                value={cartItem?.note || ''}
-                onChange={(e) => onUpdateNote(product.id, e.target.value)}
-                className="w-full p-2 border border-gray-300 rounded-md text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                value={cartItem?.note ?? ""}
+                onChange={(e) =>
+                  onUpdateNote(product.id, e.target.value)
+                }
+                className="w-full p-2 border border-gray-300 rounded-md text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary"
                 rows={2}
               />
             </div>
           ) : (
             <button
               onClick={() => onAddToCart(product)}
-              className="w-full bg-primary text-white py-3 px-4 rounded-lg hover:bg-primary/90 transition-colors flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 font-medium"
+              className="w-full bg-primary text-white py-3 px-4 rounded-lg hover:bg-primary/90 transition-colors flex items-center justify-center space-x-2 font-medium"
             >
               <Plus className="w-5 h-5" />
               <span>Ajouter au panier</span>
@@ -111,7 +111,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         </div>
       </div>
 
-      {/* Modal image */}
+      {/* Image Modal */}
       <ImageModal
         isOpen={isImageOpen}
         imageUrl={product.image}
